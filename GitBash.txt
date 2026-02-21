@@ -1,0 +1,793 @@
+How to install GitBash
+
+once you have installed git bash on your computer, you would not be able to see git bash option in your terminal
+
+to see git bash option on your computer you need to follow the below steps given below
+
+=================================== for VS Code ==================================================================
+
+1) Go to settings by File > Preferences > Settings
+2) In the search bar at the top, type terminal to filter terminal settings.
+3) click on terminal option
+4) Click Edit in settings.json (this will open your settings file)
+5) "terminal.integrated.shell.windows": "C:\Users\mchauh2\AppData\Local\Programs\Git\usr\bin\bash.exe"
+
+=================================== for Pycharm ==================================================================
+
+steps:
+1) file
+2) settings
+3) tools
+4) terminal
+5) change the current path to the bath of git bash script
+
+you can get the exact path where you git script has been stored
+by going to git bash app
+and type
+
+where bash
+
+it will give you the exact path of the script
+
+to get the exact path of your git bash
+
+you need to just type
+
+where bash
+
+
+in your git bash app so it will give you the full path of your git bash where it has been installed
+
+
+** Command line for Git Bash
+
+1) to initialize an empty git
+
+git init
+
+--- as soon as you run this command it will create a branch as main by default
+
+2) to get the status of git
+
+git status
+
+3) to add all files to the stagging area
+
+git add .
+
+4) to add a particular file
+
+git add filename
+
+5) whenever you do any changes then you need to add it to the staging area and commit it.
+--- to commit a change
+
+git commit -m "commit message"
+
+6) to go back to the last stagged version of the file
+
+git checkout practice.py
+
+7) to go back to the last commit
+
+git checkout HEAD --practice.py
+
+8) to get to a particular commit
+
+first you need to get the code for that commit,
+-- you need to type the below line of code
+
+git log --oneline
+
+output will look below
+
+a3f5c2d Added login feature
+b7e91ab Fixed bug
+
+-- and now you need to type
+
+git checkout b7e91ab
+
+it will open all of you files at that commit
+
+-- now again if you want to come back to main branch
+
+git switch main
+
+9) to see the details of the commit, you need to type
+
+git log
+
+and to come out of git log you need to type q for quitting
+
+10) to clear everything, you need to type
+
+clear
+
+11) to see the difference before the last commit, you need to type
+
+git diff chapter3.txt
+
+12) removes all files from the staging area but keeps them in your working directory
+
+git rm --cached -r .
+
+13) add the address of your repository in git hub account, type the below code and change the address of your repository
+accordingly
+
+git remote add origin https://github.com/MahendraManny/Story.git
+
+14) create a branch
+
+git branch -M main
+
+15) push the local repository to your remote repository in git hub
+
+git push -u origin main
+
+16) to store any confidential data you need to create .gitignore file
+
+touch .gitignore
+
+17) if you just type
+
+ls
+
+it will just show you normal files
+
+so you need to type
+
+ls -a
+
+to see hidden files created by git when git initialized
+
+18) to delete git in the current directory
+
+    rm -rf .git
+
+19) get the status of files whether the files have been added or not
+
+git ls-files --cached
+
+20) Remove files from Git tracking but keep them locally
+
+git rm --cached -r .
+
+21) Can unstage files (remove from staging area)
+
+git reset
+
+22) if you want to avoid the files where you have stored your confidential details
+then you need to write those file names in .gitignore file so that it would not get moved to github
+
+
+
+
+--------------------------- how to undo changes -------------------------------------------------
+
+----- stagged changes
+
+git reset index.html
+
+-- this is for a particular file
+
+if you want to reset stagged changes from multiple files
+
+git reset
+
+
+--- if you press undo stagged changes then changes are there in files too
+--- if you want to delect changes while resetting then you need to type
+
+| What You Want          | Command                  |
+| ---------------------- | ------------------------ |
+| Unstage only           | `git reset index.html`   | this is for a file
+| Delete changes in file | `git restore index.html` |this is for a file
+| Delete everything      | `git reset --hard`       |this is for every change added to the staging area
+
+
+---------------undo commits
+
+to delete the latest and recently added commit
+
+git reset HEAD~1
+
+any changes made in the commit will be there and the commit will be deleted
+all of these changes in the commit wil be seen as unstagged changes
+
+
+to delect multiple commits
+
+lets suppose you have four commits
+
+first_commit
+second_commit
+third_commit
+fourth_commit
+
+and now you want to move back to the second_commit
+first you need to type git log to get the hash code of the second commit and then type
+
+git reset hash_code
+git reset 7a88375c8127f3d762bf9dd77d57dfcc4ba5ba63
+
+
+import_note even if you delete a commit then also the changes of it appear in files so delete changes
+from files as well you need to type
+
+
+git reset --hard 7a88375c8127f3d762bf9dd77d57dfcc4ba5ba63
+
+
+
+
+
+------------------------------ Creating Branches ---------------------------------------------------------
+
+
+1) to create a new branch
+
+git branch alien-plot
+
+2) to see in which branch you are standing use the below code and the below code will show you all branches
+and the branch to the right of it is showing * is the branch you are in
+
+git branch
+
+3) to move to a particular branch
+
+git checkout alien-plot
+
+4) merging of branches
+
+git merge alien-plot
+
+5) for the updation of a repository in git hub from a local repository you can use the below code
+
+git push -u origin main
+
+6) to see how many branches are there you can type the below line of code
+
+git branch
+
+7) to see how many files are there in a branch you can use the below line of code and here you need to change
+the code as per your branch name as in the given code the branch name is main and if in your case it is different
+pls change main to the branch name
+
+git ls-tree -r --name-only main
+
+8) to delete a branch
+-- first you should not be in the branch that you want to delete if so then first you need to move
+-- to a different branch and then delete it with the below command
+
+git branch -d branch_name
+
+lets suppose i have two branches
+first one main
+second one feature
+
+main branch is already there in the remote repository from which we have cloned it
+after getting it on my local computer i created a new branch named as feature which
+has one more file named as txt_third_file.txt
+and i want to move this branch feature to the remote repository so i will use
+
+git push origin feature
+
+
+--------------- Merge code
+
+lets suppose you are in branch main and you want to compare it with feature branch to see
+what differences are there between these two branches
+
+git diff feature
+
+
+------- to merge two branches
+there are two ways
+first way is pull request and it can be done in GitHub not by any commands
+
+
+----------- bring new changes from the remote repository to the local repository
+lets suppose you have cloned a repository
+and now on GitHub we have an updated version of the same repository that you cloned
+so to bring new changes in the repository you can use pull command
+
+git pull origin main
+
+here main is the branch name if you want to use another branches too
+
+git pull origin feature
+
+to pull all of the changes irrespective of branches and commits, then you can type
+
+git pull
+
+
+
+
+
+------------------- how to clone repository -------------------------------------------------
+
+fist step to get the remote repository on your local computer
+
+git clone https://github.com/MahendraManny/git-hub-practice.git
+
+now to make some changes and again send it back to the remote repository
+-- make sure when you make changes you should make a commit for that otherwise
+-- the below code would not be able to push changes without commiting
+-- so make sure to make a commit for changes
+
+git push origin main
+
+-- git push it the command
+---- by default every repository in your GitHub account is a remote repository
+---- origin is the default name of the repository from which you cloned it
+---- main the branch name in the origin repository where you are trying to push
+
+
+
+
+
+
+----------------------------  how to create git on your local computer ---------------------------
+
+--- to create a folder
+
+mkdir
+
+--- to see visible files
+
+ls
+
+--- to see hidden files whether .git file exists or not
+
+ls -a
+
+---------- to create a git
+
+init git
+
+
+---- once a git is initialized then you can make changes and add files to it
+-- and make sure to commit it because when you pust it to a remote repository
+-- git pushes commits
+
+
+--- to push the local repository to the remote repository
+
+git remote add origin "repository's link"
+
+git remote add origin https://github.com/MahendraManny/local-repository.git
+
+--- to check which remote repository has been added you can type the below line of code
+
+git remote -v
+
+output :
+
+origin  https://github.com/MahendraManny/local-repository.git (fetch)
+origin  https://github.com/MahendraManny/local-repository.git (push)
+
+--- to check on which branch you are on
+
+
+git branch
+
+-- once you type it you will see master
+-- default branch on github is by default is main branch
+-- but we are seeing master if we type git branch
+-- so these two are two different branches
+
+----------- to rename master branch to main branch
+--- it will change the current branch name to main branch
+
+git branch -M main
+
+
+---- now finally to send the local repository to the remote repository
+
+git push -u origin main
+
+--- next time when you want to commit something then you can use git push only as
+-- we have used -u
+
+
+
+
+
+
+------------------------------------Merge Conflicts -----------------------------------------
+It is an event that takes place when Git is unable to automatically resolve difference in code
+between two commits
+
+
+GIT MERGE CONFLICT – SIMPLE EXAMPLE
+===================================
+
+SCENARIO:
+Same file exists in two branches.
+Same line is modified differently in both branches.
+When merging, a merge conflict occurs.
+
+
+--------------------------------------------------
+STEP 1: Initial Setup
+--------------------------------------------------
+
+File name: message.txt
+
+Initial content in main branch:
+
+Hello World
+
+Commit this change.
+
+
+--------------------------------------------------
+STEP 2: Create New Branch
+--------------------------------------------------
+
+Command:
+git switch -c feature
+
+Now you are on the feature branch.
+
+
+--------------------------------------------------
+STEP 3: Modify File in Feature Branch
+--------------------------------------------------
+
+Edit message.txt:
+
+Hello from Feature Branch
+
+Commands:
+git add .
+git commit -m "Updated message in feature"
+
+
+--------------------------------------------------
+STEP 4: Switch Back to Main
+--------------------------------------------------
+
+Command:
+git switch main
+
+
+--------------------------------------------------
+STEP 5: Modify Same Line in Main Branch
+--------------------------------------------------
+
+Edit message.txt:
+
+Hello from Main Branch
+
+Commands:
+git add .
+git commit -m "Updated message in main"
+
+
+--------------------------------------------------
+CURRENT BRANCH STRUCTURE
+--------------------------------------------------
+
+       (feature)
+           |
+A -------- B
+ \
+  C (main)
+
+Both branches modified the SAME LINE differently.
+
+
+--------------------------------------------------
+STEP 6: Merge
+--------------------------------------------------
+
+Command:
+git merge feature
+
+Git Output:
+CONFLICT (content): Merge conflict in message.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+
+--------------------------------------------------
+WHAT HAPPENS INSIDE THE FILE
+--------------------------------------------------
+
+message.txt will look like this:
+
+<<<<<<< HEAD
+Hello from Main Branch
+=======
+Hello from Feature Branch
+>>>>>>> feature
+
+
+Explanation:
+
+HEAD       → Current branch (main)
+=======    → Separator
+feature    → Incoming branch
+
+
+--------------------------------------------------
+HOW TO FIX THE CONFLICT
+--------------------------------------------------
+
+Manually edit the file.
+
+Option 1 (Keep main version):
+Hello from Main Branch
+
+Option 2 (Keep feature version):
+Hello from Feature Branch
+
+Option 3 (Combine both):
+Hello from Main and Feature Branch
+
+Remove these conflict markers:
+<<<<<<<
+=======
+>>>>>>>
+
+
+--------------------------------------------------
+FINAL STEPS
+--------------------------------------------------
+
+After fixing the file:
+
+git add message.txt
+git commit -m "Resolved merge conflict"
+
+
+--------------------------------------------------
+WHEN DOES MERGE CONFLICT HAPPEN?
+--------------------------------------------------
+
+1. Different files changed → No conflict
+2. Same file, different lines changed → No conflict
+3. Same file, same line changed differently → Merge conflict
+
+
+END OF FILE
+
+
+-------------------------------------fork--------------------------------------------------------
+
+a fork is a new repository that shares code and visibility settings with the original 'upstream repository'
+Fork is a rough copy
+
+
+
+
+
+
+------------------------------------------- Nested Git Repository -----------------------------------
+
+
+
+"""
+GIT REPOSITORY EXPLANATION
+==========================
+
+WHY 'git status' WORKS EVEN WHEN YOU DON'T SEE .git
+---------------------------------------------------
+
+THE SITUATION
+-------------
+You ran:
+
+    git status
+
+And Git replied:
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+But when you ran:
+
+    ls -a
+
+You only saw:
+
+    .  ..
+
+No .git directory.
+
+So the question is:
+How is Git working if .git is not in the current folder?
+
+
+CORE CONCEPT
+------------
+The folder that contains the .git directory is called the REPOSITORY ROOT.
+
+Example structure:
+
+git-hub-practice/
+│
+├── .git        ← Repository root (THIS makes it a Git repo)
+├── file1.txt
+│
+└── localrepo/
+
+If you are inside:
+
+git-hub-practice/localrepo
+
+You will NOT see .git there.
+
+But Git still works.
+
+
+HOW GIT FINDS THE REPOSITORY
+----------------------------
+When you run any Git command (like git status), Git:
+
+1. Checks the current directory for .git
+2. If not found → moves to parent directory
+3. If not found → moves to parent’s parent
+4. Continues until:
+   - It finds .git
+   - OR reaches the system root (C:/ or /)
+
+This process is called UPWARD DIRECTORY TRAVERSAL.
+
+In your case:
+
+localrepo → no .git
+git-hub-practice → found .git (success)
+
+Therefore Git works normally.
+
+
+IMPORTANT ARCHITECTURE UNDERSTANDING
+------------------------------------
+A Git repository tracks EVERYTHING under its root.
+
+If .git exists in:
+
+git-hub-practice/
+
+Then Git tracks:
+
+git-hub-practice/
+git-hub-practice/localrepo/
+git-hub-practice/any-folder/
+
+All of them belong to the same repository.
+
+Subfolders are not separate repositories unless they have their own .git.
+
+
+HOW TO CHECK THE REAL REPOSITORY ROOT
+-------------------------------------
+Run:
+
+    git rev-parse --show-toplevel
+
+This prints the absolute path of the repository root.
+
+This is one of the most important debugging commands in Git.
+
+
+WHAT EXISTS INSIDE .git
+-----------------------
+The .git folder contains:
+
+.git/
+├── objects/      ← All commits and file data
+├── refs/         ← Branch references
+├── HEAD          ← Points to current branch
+├── config        ← Repository configuration
+└── index         ← Staging area
+
+Think of .git as the BRAIN of the repository.
+
+If you delete .git, your project instantly stops being a Git repository.
+
+
+NESTED REPOSITORIES (IMPORTANT WARNING)
+---------------------------------------
+If you go inside localrepo and run:
+
+    git init
+
+You create:
+
+git-hub-practice/
+│
+├── .git
+│
+└── localrepo/
+    └── .git   ← New repository
+
+Now you have a repository inside another repository.
+
+This is allowed but can cause confusion unless done intentionally
+(for example: submodules or independent projects).
+
+
+KEY TAKEAWAYS
+-------------
+1. Git works from the nearest parent .git folder.
+2. Only the folder containing .git is the repository root.
+3. All subfolders belong to that repository.
+4. Use 'git rev-parse --show-toplevel' to find the real root.
+5. Nested repositories require caution.
+
+
+MENTAL MODEL
+------------
+Think of .git like a control center at the top of a building.
+
+Every room (subfolder) under it belongs to that building.
+
+If you go inside any room and run:
+
+    git status
+
+Git walks upstairs to find the control center.
+"""
+
+
+---------------------Difference Between the Two:----------------------------------------
+1️⃣ git reset .gitignore → Unstage Changes
+Purpose: Removes .gitignore from the staging area, but it is still tracked by Git.
+
+When to use: You made changes to .gitignore and added it with git add, but want to undo that add (before committing).
+
+Keeps file on disk: ✅ Yes
+
+Still tracked by Git: ✅ Yes
+
+📌 Example:
+bash
+Copy
+Edit
+# You made changes to .gitignore
+
+
+git add .gitignore      # staged it
+git reset .gitignore    # unstaged it, but changes still exist
+
+
+2️⃣ git rm --cached .gitignore → Stop Tracking
+Purpose: Tells Git to completely forget the file, i.e., stop tracking it in version control, even if it exists on disk.
+
+When to use: You want Git to never track this file again (maybe after adding it to .gitignore).
+
+Keeps file on disk: ✅ Yes
+
+Still tracked by Git: ❌ No
+
+📌 Example:
+bash
+Copy
+Edit
+
+
+git rm --cached .gitignore
+git commit -m "Remove .gitignore from tracking"
+
+
+
+Now Git won’t consider .gitignore for commits anymore.
+
+🧠 Summary Table
+Feature	git reset .gitignore	git rm --cached .gitignore
+Unstages file	✅ Yes	❌ No
+Stops Git from tracking it	❌ No	✅ Yes
+Keeps file on disk	✅ Yes	✅ Yes
+Use case	Undo staging before commit	Remove file from version control
+
+
+=========================================== .gitignore =========================================================
+
+we have one repository on git hub which provides common files to be ignored while commiting something
+link for the repository
+
+github.com/github/gitignore/blob/main/Python.gitignore
